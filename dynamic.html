@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Паспорт рабочего места (Динамический)</title>
+</head>
+<body>
+    <header>
+        <h1>Паспорт рабочего места</h1>
+    </header>
+
+    <main>
+        <section>
+            <h2>Параметры</h2>
+            <ul id="params-list"></ul>
+        </section>
+
+        <section>
+            <h2>Устройства</h2>
+            <table border="1" id="devices-table">
+                <thead>
+                    <tr>
+                        <th>Устройство</th>
+                        <th>Группа</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Программы</h2>
+            <table border="1" id="software-table">
+                <thead>
+                    <tr>
+                        <th>Программа</th>
+                        <th>Вид ПО</th>
+                        <th>Назначение</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        fetch('data/workstation.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Ошибка сети: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                // 1. Заполнение списка параметров
+                const paramsList = document.getElementById('params-list');
+                data.params.forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<strong>${item.name}:</strong> ${item.value}`;
+                    paramsList.appendChild(li);
+                });
+
+                // 2. Заполнение таблицы устройств
+                const devicesBody = document.querySelector('#devices-table tbody');
+                data.devices.forEach(device => {
+                    const row = devicesBody.insertRow();
+                    row.insertCell(0).textContent = device.name;
+                    row.insertCell(1).textContent = device.group;
+                });
+
+                // 3. Заполнение таблицы программ
+                const softwareBody = document.querySelector('#software-table tbody');
+                data.software.forEach(soft => {
+                    const row = softwareBody.insertRow();
+                    row.insertCell(0).textContent = soft.name;
+                    row.insertCell(1).textContent = soft.type;
+                    row.insertCell(2).textContent = soft.purpose;
+                });
+            })
+            .catch(error => console.error('Ошибка загрузки JSON:', error));
+    </script>
+</body>
+</html>
