@@ -1,7 +1,7 @@
 /* 1. Шрифт, цвет фона и ширина текстового блока */
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+    background-color: #e2e8f0;
     color: #333333;
     max-width: 850px;
     margin: 20px auto;
