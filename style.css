@@ -1,5 +1,5 @@
 /* 1. Шрифт, цвет фона и ширина текстового блока */
-body {
+body {font-size: 16px;
     font-family: Arial, sans-serif;
     background-color: #e2e8f0;
     color: #333333;
