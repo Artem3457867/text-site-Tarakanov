@@ -5,7 +5,7 @@
     { "name": "Объём ОЗУ", "value": "16 ГБ DDR4" },
     { "name": "Тип и объём накопителя", "value": "SSD NVMe 512 ГБ" },
     { "name": "Разрешение экрана", "value": "1920 × 1080 (Full HD)" },
-    { "name": "Браузер и версия", "value": "Google Chrome 130.0" }
+    { "name": "Браузер и версия", "value": "Google Chrome 131.0" }
   ],
   "devices": [
     { "name": "Микрофон", "group": "Устройство ввода" }
