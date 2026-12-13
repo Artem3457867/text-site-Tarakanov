@@ -254,4 +254,57 @@ tfoot {
     background-color: #1e3a8a;
   }
 }
+/* === Задание 5: Печатная версия (@media print) === */
+@media print {
+  /* Скрываем меню и боковую панель */
+  nav,
+  aside {
+    display: none;
+  }
+
+  /* Растягиваем основной контент на всю ширину листа */
+  .layout {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Делаем белый фон и чёрный текст для экономии чернил */
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    padding: 0;
+  }
+
+  /* Убираем фоновые заливки и тени у блоков и таблиц */
+  blockquote,
+  pre,
+  code,
+  kbd,
+  thead,
+  tbody tr:nth-child(even),
+  tfoot,
+  :target {
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Выводим URL рядом с внешними ссылками */
+  a {
+    color: #000000;
+    text-decoration: underline;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+  }
+
+  /* Запрещаем разрыв строк таблиц, иллюстраций и цитат между страницами */
+  tr,
+  figure,
+  blockquote {
+    break-inside: avoid;
+  }
+}
+
 
