@@ -22,3 +22,73 @@ h2 { font-size: 1.5rem; }
 h3 { font-size: 1.25rem; }
 
 a { color: var(--link-color); }
+/* === Задание 2: Сетка Grid, меню и адаптивность === */
+.layout {
+  display: grid;
+  grid-template-areas:
+    "head head"
+    "nav  nav"
+    "main side"
+    "foot foot";
+  grid-template-columns: 1fr 16rem;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+header { grid-area: head; }
+nav    { grid-area: nav; }
+
+main {
+  grid-area: main;
+  max-width: var(--max-width);
+}
+
+aside {
+  grid-area: side;
+  background-color: #f4f6f8;
+  padding: 1rem;
+  border-radius: 6px;
+  align-self: start;
+}
+
+footer {
+  grid-area: foot;
+  border-top: 1px solid #d1d5db;
+  padding-top: 1rem;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  padding: 0.75rem 0;
+  margin: 0;
+  border-top: 1px solid #d1d5db;
+  border-bottom: 1px solid #d1d5db;
+}
+
+nav a {
+  text-decoration: none;
+  padding: 0.25rem 0.5rem;
+}
+
+nav a[aria-current="page"] {
+  font-weight: bold;
+  color: var(--bg-color);
+  background-color: var(--accent-color);
+  border-radius: 4px;
+}
+
+@media (max-width: 700px) {
+  .layout {
+    grid-template-areas:
+      "head"
+      "nav"
+      "main"
+      "side"
+      "foot";
+    grid-template-columns: 1fr;
+  }
+}
