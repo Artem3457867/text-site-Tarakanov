@@ -1,0 +1,24 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #1f2933;
+  --accent-color: #0b5ed7;
+  --link-color: #0b5ed7;
+  --font-main: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max-width: 72ch;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+a { color: var(--link-color); }
