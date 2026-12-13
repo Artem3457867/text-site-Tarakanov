@@ -216,4 +216,42 @@ tfoot {
   font-weight: bold;
   background-color: #f3f4f6;
 }
+/* === Задание 4: Тёмная тема (prefers-color-scheme: dark) === */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #121212;
+    --text-color: #e5e7eb;
+    --accent-color: #60a5fa;
+    --link-color: #60a5fa;
+  }
+
+  aside,
+  blockquote,
+  code,
+  pre {
+    background-color: #1f2937;
+  }
+
+  kbd {
+    background-color: #1f2937;
+    border-color: #4b5563;
+  }
+
+  thead {
+    background-color: #374151;
+  }
+
+  tbody tr:nth-child(even),
+  tfoot {
+    background-color: #1f2937;
+  }
+
+  th, td, figure, footer, nav ul {
+    border-color: #374151;
+  }
+
+  :target {
+    background-color: #1e3a8a;
+  }
+}
 
